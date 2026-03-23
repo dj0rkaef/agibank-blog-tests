@@ -9,7 +9,6 @@ readonly pageHeading: Locator;
 constructor(page: Page) {
   super(page);
 
-  // Artigos retornados pela busca
   this.articleItems = page.locator([
     'article',
     '.post',
@@ -18,7 +17,6 @@ constructor(page: Page) {
     '.hentry',
   ].join(', '));
 
-  // Seção de "sem resultados"
   this.noResultsSection = page.locator([
     '.no-results',
     '.nothing-found',
@@ -40,7 +38,7 @@ async hasResults(): Promise<boolean> {
 }
 
 async hasNoResultsMessage(): Promise<boolean> {
-  // Verifica tanto pelo elemento quanto pelo texto da página
+
   const elementVisible = await this.noResultsSection
     .isVisible()
     .catch(() => false);
@@ -59,9 +57,6 @@ async hasNoResultsMessage(): Promise<boolean> {
   return noResultsKeywords.some((keyword) => bodyText.includes(keyword));
 }
 
-/**
- * Verifica se a URL contém o parâmetro de busca esperado
- */
 isOnSearchResultsPage(searchTerm?: string): boolean {
   const url = this.getCurrentUrl();
   const hasSearchParam = url.includes('?s=') || url.includes('&s=');

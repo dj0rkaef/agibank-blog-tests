@@ -32,9 +32,6 @@ async getArticleTitle(): Promise<string> {
   return (await this.articleTitle.textContent())?.trim() ?? '';
 }
 
-/**
- * Uma página de artigo não deve ter o parâmetro ?s= na URL
- */
 isOnArticlePage(): boolean {
   const url = this.getCurrentUrl();
   return !url.includes('?s=') && !url.includes('/search/');

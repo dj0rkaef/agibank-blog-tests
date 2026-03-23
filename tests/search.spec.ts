@@ -21,10 +21,8 @@ test.describe('Cenário 1: Busca com termo válido retorna resultados', () => {
     const home = new HomePage(page);
     const results = new SearchResultsPage(page);
 
-    // Act
     await home.searchFor(SearchTerms.valid.financial);
 
-    // Assert
     expect(results.isOnSearchResultsPage(SearchTerms.valid.financial)).toBeTruthy();
   });
 
@@ -32,10 +30,8 @@ test.describe('Cenário 1: Busca com termo válido retorna resultados', () => {
     const home = new HomePage(page);
     const results = new SearchResultsPage(page);
 
-    // Act
     await home.searchFor(SearchTerms.valid.financial);
 
-    // Assert
     const count = await results.getResultsCount();
     expect(count).toBeGreaterThan(0);
   });
@@ -44,10 +40,8 @@ test.describe('Cenário 1: Busca com termo válido retorna resultados', () => {
     const home = new HomePage(page);
     const results = new SearchResultsPage(page);
 
-    // Act
     await home.searchFor(SearchTerms.valid.openFinance);
 
-    // Assert
     const hasResults = await results.hasResults();
     if (hasResults) {
       const firstTitle = await results.getFirstResultTitle();
@@ -66,10 +60,8 @@ test.describe('Cenário 2: Busca com termo inválido exibe mensagem de "sem resu
     const home = new HomePage(page);
     const results = new SearchResultsPage(page);
 
-    // Act
     await home.searchFor(SearchTerms.invalid.nonsense);
 
-    // Assert
     const noResultsDisplayed = await results.hasNoResultsMessage();
     expect(noResultsDisplayed).toBeTruthy();
   });
@@ -78,10 +70,8 @@ test.describe('Cenário 2: Busca com termo inválido exibe mensagem de "sem resu
     const home = new HomePage(page);
     const results = new SearchResultsPage(page);
 
-    // Act
     await home.searchFor(SearchTerms.invalid.gibberish);
 
-    // Assert
     const hasResults = await results.hasResults();
     expect(hasResults).toBeFalsy();
   });
@@ -90,10 +80,8 @@ test.describe('Cenário 2: Busca com termo inválido exibe mensagem de "sem resu
     const home = new HomePage(page);
     const results = new SearchResultsPage(page);
 
-    // Act
     await home.searchFor(SearchTerms.invalid.nonsense);
 
-    // Assert
     expect(results.isOnSearchResultsPage()).toBeTruthy();
   });
 
@@ -109,7 +97,6 @@ test.describe('Cenário 3: Visibilidade e acessibilidade do ícone de busca', ()
 
     await page.waitForLoadState('domcontentloaded')
 
-    // Assert
     const isVisible = await home.isSearchIconVisible();
     expect(isVisible).toBeTruthy();
   });
@@ -147,7 +134,6 @@ test.describe('Cenário 4: Clicar em resultado navega para o artigo correto', ()
 
     await results.clickFirstResult();
 
-    // Assert
     expect(article.isOnArticlePage()).toBeTruthy();
 
     const title = await article.getArticleTitle();

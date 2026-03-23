@@ -10,25 +10,17 @@ constructor(page: Page) {
   super(page);
   this.header = page.locator('header').first();
 
-  // Seletor encontrado via Playwright Codegen
   this.searchToggleButton = page.getByRole('button', { name: 'Search button' });
 
-  // Input do campo de busca (Astra theme)
   this.searchInput = page.locator('#search-field');
 }
 
-/**
- * Clica no ícone de lupa e aguarda a animação do Astra theme
- */
 async openSearchField(): Promise<void> {
   await this.searchToggleButton.click();
-  // Aguarda a animação CSS do Astra theme completar
+
   await this.page.waitForTimeout(1_500);
 }
 
-/**
- * Verifica se o ícone de busca está visível no header
- */
 async isSearchIconVisible(): Promise<boolean> {
   return this.searchToggleButton.isVisible();
 }
@@ -51,10 +43,6 @@ async isSearchInputVisible(): Promise<boolean> {
   });
 }
 
-/**
- * Navega diretamente para a URL de busca
- * Ex: /?s=empréstimo
- */
 async searchFor(term: string): Promise<void> {
 await this.page.goto(`/?s=${encodeURIComponent(term)}`, {
   waitUntil: 'load',

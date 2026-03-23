@@ -23,6 +23,7 @@ seguindo o padrão *Page Object Model (POM)*.
 - Permanece na página de busca
 
 ### ➕ Cenários Complementares
+
 | # | Cenário |
 |---|---------|
 | 3 | Ícone de lupa visível e campo de input acessível ao clicar |
@@ -34,7 +35,7 @@ seguindo o padrão *Page Object Model (POM)*.
 
 | Ferramenta | Versão |
 |---|---|
-| [Playwright](https://playwright.dev/) | ^1.42.0 |
+| [Playwright](https://playwright.dev/) | ^1.58.2 |
 | TypeScript | ^5.3.3 |
 | Node.js | >= 18 |
 
@@ -50,7 +51,7 @@ seguindo o padrão *Page Object Model (POM)*.
 ### 1. Clone o repositório
 
 bash
-git clone https://github.com/<seu-usuario>/agibank-blog-tests.git
+git clone https://github.com/dj0rkaef/agibank-blog-tests.git
 cd agibank-blog-tests
 
 
@@ -73,7 +74,7 @@ npx playwright install --with-deps chromium
 ### 4. Execute os testes
 
 bash
-# Todos os testes (todos os browsers configurados)
+# Todos os testes (Chromium + Firefox + WebKit)
 npm test
 
 # Apenas Chromium
@@ -133,7 +134,7 @@ agibank-blog-tests/
 
 - *Page Object Model (POM):* Cada página possui sua própria classe com locators e métodos
 - *Fixtures centralizadas:* Dados de teste em arquivo separado (fixtures/searchData.ts)
-- *Seletores resilientes:* Múltiplos seletores em fallback para lidar com variações do DOM
+- *Seletores via Playwright Codegen:* Seletores capturados diretamente do browser para máxima precisão
 - *Relatórios:* HTML + JUnit XML gerados automaticamente
 
 ---
